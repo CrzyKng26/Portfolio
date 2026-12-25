@@ -1,9 +1,14 @@
 ---
-// `project.video` is optional: drop a short muted loop (e.g. a Higgsfield clip, ≤ 3 MB WebM/MP4)
-// into public/videos/ and set `video: '/videos/<slug>.mp4'` on the project to get a hover preview.
-const { project, eager = false } = Astro.props;
+// A project "screen": a browser frame holding the still and, when the project has one, a looping film.
+// Films of the live sites are made by `npm run films`. To use a different clip (a Higgsfield render, say),
+// put it in public/videos/ and point the project's `film` (and `poster`, its first frame) at it.
+const { project, eager = false, bar = true } = Astro.props;
+const host = new URL(project.live).hostname;
 ---
-<div class:list={['project-art', 'project-screenshot', project.slug]}>
-  <img src={project.image} alt={project.art} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} />
-  {project.video && <video src={project.video} muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>}
+<div class:list={['project-art', project.slug]} style={`--project-color:${project.color}`}>
+  {bar && <div class="art-bar" aria-hidden="true"><span class="art-dots"><i></i><i></i><i></i></span><span class="art-url">{host}</span><span class="art-dots art-dots-ghost"><i></i><i></i><i></i></span></div>}
+  <div class="art-screen">
+    <img src={project.poster ?? project.image} alt={project.art} width="960" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {project.film && <video data-src={project.film} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
+  </div>
 </div>

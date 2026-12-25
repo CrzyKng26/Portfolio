@@ -1,0 +1,19 @@
+{
+  // Compiler settings for the Vercel Function in this folder (Vercel uses the tsconfig.json nearest
+  // to the function). The site's root tsconfig targets the browser bundle (ES modules without file
+  // extensions), which Node cannot load as-is; CommonJS output resolves the shared imports in src/.
+  // Type-check with: npx tsc -p api
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["./*.ts", "../src/data/booking.ts", "../src/scripts/booking-rules.ts"]
+}

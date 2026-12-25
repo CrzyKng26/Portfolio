@@ -1,11 +1,34 @@
 ---
 import Studio from '../layouts/Studio.astro';
 import ProjectArt from '../components/studio/ProjectArt.astro';
-import {projects} from '../data/portfolio';
+import { projects } from '../data/portfolio';
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Studio title="Selected Works — Balachander Kannan">
   <section class="work-index section-pad">
-    <span class="micro-label">An independent practice / {projects.length.toString().padStart(2,'0')} selected projects</span><h1 data-split>Things I<br/><i>actually built.</i></h1>
-    <div class="project-index-grid">{projects.map((project,i)=><a href={`/work/${project.slug}/`} class="project-index-card" data-tilt data-cursor="View"><ProjectArt project={project} eager={i<2}/><div><h2>{project.title}</h2><span>↗</span></div><p class="micro-label">{project.category} · {project.status}</p></a>)}</div>
+    <header class="work-index-head">
+      <span class="micro-label">An independent practice / {pad(projects.length)} selected projects</span>
+      <h1 data-split>Things I<br /><i>actually built.</i></h1>
+    </header>
+    <div class="project-index-grid">
+      {projects.map((project, i) => <a href={`/work/${project.slug}/`} class="project-index-card" data-cursor="View" style={`--project-color:${project.color}`}>
+        <div class="project-index-media" data-tilt><ProjectArt project={project} eager={i < 2} /></div>
+        <div class="project-index-info">
+          <span class="project-index-num" aria-hidden="true">{pad(i + 1)}</span>
+          <p class="micro-label">{project.category} · {project.status}</p>
+          <h2>{project.title}</h2>
+          <p class="project-index-focus">{project.focus}</p>
+          <span class="text-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>)}
+    </div>
+    <section class="closing-cta" aria-labelledby="closing-cta-title" data-bookbar-stop>
+      <span class="micro-label"><i class="availability-dot"></i>Open to select collaborations</span>
+      <h2 id="closing-cta-title" data-split>Have a project<br /><i>in mind?</i></h2>
+      <div class="closing-cta-side">
+        <p>Thirty minutes on video: what you want to make, what it would take, and whether I’m the right fit.</p>
+        <a class="contact-pill book-pill-solid" href="/book/" data-magnetic data-cursor="Book">Book a call <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </section>
 </Studio>

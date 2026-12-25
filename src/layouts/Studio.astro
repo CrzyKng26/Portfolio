@@ -1,12 +1,19 @@
 ---
-import '../styles/studio.css';
-import '../styles/portfolio-media.css';
-import '../styles/identity.css';
-import '../styles/motion.css';
-import '../styles/credentials.css';
-import '../styles/detail.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/dm-mono/400.css';
+import '../styles/tokens.css';
+import '../styles/chrome.css';
+import '../styles/home.css';
+import '../styles/work.css';
+import '../styles/booking.css';
+import displayFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { profile } from '../data/portfolio';
+import { booking } from '../data/booking';
 const { title = 'Balachander Kannan — Independent Developer', description = profile.intro, home = false, noindex = false } = Astro.props;
+const menu = [['Works', '/#works'], ['About', '/#about'], ['Experience', '/#experience'], ['Credentials', '/#credentials'], ['Capabilities', '/#capabilities'], ['Contact', '/#contact'], ['Book a call', '/book/']];
+const share = new URL('/images/profile/kannan-hero-1080.webp', Astro.site ?? Astro.url).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,52 +21,77 @@ const { title = 'Balachander Kannan — Independent Developer', description = pr
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#050509" />
+    <meta name="theme-color" content="#060608" />
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Runs before paint: the preloader shows only on the first visit of a session.
       (function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('kannan:entered'))d.classList.add('preloaded');}catch(e){d.classList.add('preloaded');}})();
     </script>
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
-    {home && <link rel="preload" as="font" href="/fonts/cormorant-garamond-semibold.woff2" type="font/woff2" crossorigin />}
-    {home && <link rel="preload" as="image" href="/images/profile/kannan-hero-1080.webp" imagesrcset="/images/profile/kannan-hero-720.webp 720w, /images/profile/kannan-hero-1080.webp 1080w" imagesizes="(max-width: 760px) 100vw, 80vw" />}
+    <link rel="preload" as="font" href={displayFont} type="font/woff2" crossorigin />
   </head>
   <body>
     <div class="preloader" data-preloader role="dialog" aria-modal="true" aria-label="Welcome">
-      <div class="preloader-lines" aria-hidden="true">{Array.from({length:9},(_,i)=><span style={`--l:${i}`}></span>)}</div>
-      <div class="preloader-mark" aria-hidden="true"><span class="preloader-k">K</span></div>
-      <div class="preloader-meta" aria-hidden="true"><span class="micro-label">Kannan / Webperience</span><span class="micro-label preloader-count" data-preloader-count>000</span></div>
-      <div class="preloader-gate" data-preloader-gate>
-        <p class="micro-label">This experience has sound.</p>
-        <div><button type="button" data-enter-sound data-magnetic>Enter with sound</button><button type="button" data-enter-quiet data-magnetic>Enter quietly</button></div>
+      <div class="preloader-panels" aria-hidden="true">{Array.from({ length: 5 }, () => <span></span>)}</div>
+      <div class="preloader-inner">
+        <div class="preloader-top" aria-hidden="true"><span class="micro-label">Kannan / Webperience</span><span class="micro-label">Portfolio · {new Date().getFullYear()}</span></div>
+        <div class="preloader-word" aria-hidden="true"><span>KANNAN</span><span class="preloader-word-fill">KANNAN</span></div>
+        <div class="preloader-bottom">
+          <span class="preloader-count" data-preloader-count aria-hidden="true">000</span>
+          <div class="preloader-gate" data-preloader-gate>
+            <p class="micro-label">This experience has sound.</p>
+            <div><button type="button" data-enter-sound data-magnetic>Enter with sound</button><button type="button" data-enter-quiet data-magnetic>Enter quietly</button></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="transition-curtain" aria-hidden="true"><span class="curtain-line"></span><span class="curtain-mark">K</span></div>
+    <div class="transition-curtain" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <span class="transition-col" style={`--i:${i}`}></span>)}<span class="curtain-mark">K</span></div>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label" data-cursor-label></span></span></div>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      <a href="/" class="brand" aria-label="Kannan — home">K<span class="brand-a">A</span>NNAN</a>
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="/#works">Works</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#capabilities">Capabilities</a>
-      </nav>
-      <a class="contact-pill" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      <a href="/" class="brand" aria-label="Kannan — home">KANNAN<sup aria-hidden="true">✳</sup></a>
+      <span class="header-status micro-label" data-header-status>Portfolio · {new Date().getFullYear()}</span>
+      <a class="contact-pill header-book" href="/book/">Book a call <span aria-hidden="true">↗</span></a>
       <button class="sound-button" aria-label="Enable ambient sound" aria-pressed="false"><span></span><span></span><span></span><span></span></button>
-      <button class="menu-button" aria-expanded="false" aria-controls="mobile-menu">Menu <span>+</span></button>
+      <button class="menu-button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
     </header>
-    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
-      <a href="/#works">Works</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#capabilities">Capabilities</a><a href="/#contact">Contact ↗</a>
+    <nav id="site-menu" class="site-menu" aria-label="Site navigation" hidden>
+      <div class="site-menu-links">
+        {menu.map(([label, href]) => <a href={href} class:list={{ 'menu-book': href === '/book/' }}><span>{label}</span></a>)}
+      </div>
+      <div class="site-menu-aside">
+        <div><span class="micro-label">Say hello</span><a class="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+        <div><span class="micro-label">Browse</span><a class="text-link" href="/works/">All works <span aria-hidden="true">↗</span></a></div>
+        <div><span class="micro-label">Based in</span><p>Chennai, India<br /><time data-clock>—</time> IST</p></div>
+        <div><span class="micro-label">Status</span><p><i class="availability-dot"></i> Open to select collaborations</p></div>
+      </div>
     </nav>
     <main id="swup" class="transition-page" data-home={home}>
       <div id="main-content"><slot /></div>
     </main>
     <footer class="site-footer">
+      <div class="footer-top">
+        <p class="footer-cta">A brand with a story?<br /><a href="/book/">Let’s build it <span aria-hidden="true">↗</span></a></p>
+        <div class="footer-links"><a href="/book/">Book a call</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/works/">All works</a><a href="/#credentials">Credentials</a></div>
+      </div>
       <a class="footer-name" href="/">KANNAN<span>✳</span></a>
-      <div class="footer-links"><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.original} target="_blank" rel="noreferrer">Original portfolio ↗</a><a href="/#works">Selected work</a></div>
       <div class="footer-meta"><span>Chennai, India · <time data-clock>—</time> IST</span><span>© {new Date().getFullYear()} Balachander Kannan</span><a href="#main-content">Back to top ↑</a></div>
     </footer>
+    <!-- Mobile only: a quiet way to book once the opening scene has passed. booking.ts shows and hides it. -->
+    <div class="book-bar" data-book-bar aria-hidden="true" inert>
+      <a class="book-bar-link" href="/book/">
+        <span class="book-bar-copy"><i class="availability-dot"></i><span><b>Book a call</b><span class="micro-label">{booking.callMinutes} min · Video · Free</span></span></span>
+        <span class="book-bar-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
     <script>import '../scripts/site';</script>
   </body>
 </html>

@@ -1,0 +1,161 @@
+/* Persistent chrome: header, full-screen menu, footer, cursor, preloader, page curtain. */
+
+/* ---------- Header: blends against whatever is behind it, so it reads on dark and paper ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto; height: var(--header-h); z-index: 40; display: flex; align-items: center; gap: 14px;
+  padding: 0 var(--pad); color: #fff; mix-blend-mode: difference; transition: transform .7s var(--ease-out);
+}
+.site-header.is-tucked { transform: translateY(-110%); }
+.brand { font-weight: 660; font-stretch: 114%; font-size: 21px; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.brand sup { font: 10px var(--mono); margin-left: 3px; position: relative; top: -3px; }
+.header-status { margin-inline: auto; opacity: .8; }
+.site-header > .contact-pill { margin-left: auto; padding: 12px 20px; gap: 16px; }
+.header-status + .contact-pill { margin-left: 0; }
+.sound-button { display: flex; gap: 3px; align-items: center; height: 44px; padding: 0 12px; }
+.sound-button span { width: 1.5px; height: 11px; background: currentColor; opacity: .75; transform-origin: 50% 50%; }
+.sound-button span:nth-child(2) { height: 20px; } .sound-button span:nth-child(3) { height: 7px; } .sound-button span:nth-child(4) { height: 15px; }
+.sound-button[aria-pressed='true'] span { animation: equalizer 1.1s alternate infinite; opacity: 1; }
+.sound-button[aria-pressed='true'] span:nth-child(2) { animation-delay: .3s; } .sound-button[aria-pressed='true'] span:nth-child(3) { animation-delay: .6s; } .sound-button[aria-pressed='true'] span:nth-child(4) { animation-delay: .15s; }
+@keyframes equalizer { to { transform: scaleY(.25); } }
+.menu-button { display: inline-flex; align-items: center; gap: 12px; font: 12.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; padding: 14px 0 14px 6px; }
+.menu-icon { position: relative; width: 30px; height: 10px; }
+.menu-icon i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .6s var(--ease-out), top .6s var(--ease-out); }
+.menu-icon i:first-child { top: 0; } .menu-icon i:last-child { top: 8.5px; }
+.menu-button:hover .menu-icon i:last-child { transform: scaleX(.6); transform-origin: 100% 50%; }
+.menu-button[aria-expanded='true'] .menu-icon i:first-child { top: 4px; transform: rotate(45deg); }
+.menu-button[aria-expanded='true'] .menu-icon i:last-child { top: 4px; transform: rotate(-45deg); }
+
+/* ---------- Full-screen menu ---------- */
+.site-menu {
+  position: fixed; inset: 0; z-index: 39; background: var(--bg-2); overflow-y: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6vw;
+  padding: calc(var(--header-h) + 2vh) var(--pad) 5vh;
+}
+.site-menu::before {
+  content: ''; position: absolute; right: -18vw; top: -22vh; width: 70vw; height: 70vw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #6f6bff2e, #62d6ff10 55%, transparent); filter: blur(30px);
+}
+.site-menu-links { position: relative; display: flex; flex-direction: column; justify-content: center; counter-reset: menu; }
+.site-menu-links a {
+  counter-increment: menu; display: flex; align-items: baseline; gap: clamp(14px, 2vw, 30px); overflow: hidden; padding: .04em 0;
+  font-weight: 560; font-stretch: 86%; font-size: clamp(40px, 9.6vh, 112px); line-height: 1.03; letter-spacing: -.05em;
+  transition: opacity .45s, font-stretch .7s var(--ease-out), font-weight .7s var(--ease-out);
+}
+.site-menu-links a::before { content: '0' counter(menu); font: 12px var(--mono); letter-spacing: .06em; color: var(--muted); }
+.site-menu-links a > span { display: inline-block; }
+@media (hover: hover) {
+  .site-menu-links:hover a:not(:hover) { opacity: .22; }
+  .site-menu-links a:hover { font-stretch: 122%; font-weight: 700; }
+}
+.site-menu-aside { position: relative; align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+.site-menu-aside > div { display: grid; gap: 10px; align-content: start; border-top: 1px solid var(--line); padding-top: 16px; }
+.site-menu-aside .micro-label { color: var(--muted); }
+.site-menu-aside p { font-size: 15px; line-height: 1.6; }
+.site-menu-aside .text-link { justify-self: start; font-size: 14px; }
+
+/* ---------- Footer: the page lifts away to reveal it ---------- */
+#swup { position: relative; z-index: 1; background: var(--bg); min-height: 100svh; }
+html.footer-reveal #swup { margin-bottom: var(--footer-h, 0px); border-radius: 0 0 var(--radius) var(--radius); overflow: clip; }
+/* The page "lifting" off the footer: a short gradient at the footer's top edge, instead of a shadow painted
+   around the whole page (which made every scroll frame repaint a very tall layer). */
+html.footer-reveal .site-footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; pointer-events: none; background: linear-gradient(#000000d9, transparent); }
+.site-footer { position: relative; background: #030304; padding: clamp(56px, 8vw, 120px) var(--pad) 24px; overflow: hidden; }
+html.footer-reveal .site-footer { position: fixed; inset: auto 0 0; z-index: 0; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: clamp(34px, 5vw, 80px); }
+.footer-cta { font-size: clamp(26px, 3.3vw, 54px); line-height: 1.05; letter-spacing: -.04em; font-weight: 480; color: var(--dim); }
+.footer-cta a { color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 96% / 0 2px no-repeat; transition: background-size .7s var(--ease-out); }
+.footer-cta a:hover { background-size: 100% 2px; }
+.footer-links { display: flex; gap: 30px; font: 12.5px var(--mono); letter-spacing: .04em; }
+.footer-name { display: block; white-space: nowrap; font-weight: 680; font-stretch: 114%; font-size: clamp(56px, 17.6vw, 340px); line-height: .8; letter-spacing: -.055em; margin-left: -.03em; color: var(--ink); }
+.footer-name > span { display: inline-block; vertical-align: top; font: 400 clamp(11px, 1.3vw, 20px) var(--mono); letter-spacing: 0; margin: .8em 0 0 .7em; }
+/* .footer-name > span is the small mark above; the animated letter wrapper must not inherit it. */
+.footer-name > .footer-word { display: inline-flex; overflow: hidden; vertical-align: baseline; font: inherit; letter-spacing: inherit; margin: 0; padding: .03em 0 .04em; }
+.footer-letter { display: inline-block; will-change: transform; }
+.footer-meta { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: clamp(26px, 4vw, 56px); padding-top: 20px; font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.footer-meta time { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* ---------- Rolling labels ---------- */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; line-height: 1.3; }
+.roll > span { grid-area: 1 / 1; transition: transform .55s var(--ease-out); }
+.roll > span + span { transform: translateY(105%); }
+a:hover > .roll > span:first-child, a:focus-visible > .roll > span:first-child { transform: translateY(-105%); }
+a:hover > .roll > span + span, a:focus-visible > .roll > span + span { transform: translateY(0); }
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 60; pointer-events: none; }
+.scroll-progress span { display: block; height: 100%; background: var(--iris); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- Cursor (fine pointers only) ---------- */
+.cursor { display: none; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-cursor .cursor { display: block; position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; mix-blend-mode: difference; }
+  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+  .cursor-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; }
+  .cursor-ring {
+    position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid #ffffffa0; display: grid; place-items: center;
+    transition: width .45s var(--ease-out), height .45s var(--ease-out), margin .45s var(--ease-out), background .3s, border-color .3s;
+  }
+  .cursor-label { font: 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #050509; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  .cursor.is-hover .cursor-ring { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+  .cursor.has-label .cursor-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: #fff; border-color: #fff; }
+  .cursor.has-label .cursor-label { opacity: 1; }
+  .cursor.has-label .cursor-dot, .cursor.is-hidden { opacity: 0; }
+  .cursor.is-down .cursor-ring { transform: scale(.85); }
+}
+
+/* ---------- Preloader ---------- */
+.preloader { display: none; }
+html.js:not(.preloaded) .preloader { position: fixed; inset: 0; z-index: 100; display: block; color: var(--ink); overflow: hidden; }
+html.js:not(.preloaded) body { overflow: hidden; }
+.preloader-panels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.preloader-panels span { background: var(--bg); margin-right: -1px; will-change: transform; }
+.preloader-inner { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 34px var(--pad) 36px; }
+.preloader-top { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); }
+.preloader-word { position: relative; align-self: center; justify-self: center; white-space: nowrap; font-weight: 680; font-stretch: 114%; font-size: clamp(50px, 15.5vw, 270px); line-height: .82; letter-spacing: -.055em; }
+.preloader-word > span:first-child { color: transparent; -webkit-text-stroke: 1px #ffffff3a; }
+.preloader-word-fill { position: absolute; inset: 0; color: var(--ink); clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+.preloader-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; min-height: 130px; }
+.preloader-count { font-weight: 560; font-stretch: 78%; font-size: clamp(70px, 11vw, 190px); line-height: .78; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.preloader-gate { display: grid; justify-items: end; gap: 16px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out), visibility .6s; }
+.preloader.is-ready .preloader-gate { opacity: 1; visibility: visible; transform: none; }
+.preloader-gate p { color: var(--muted); }
+.preloader-gate div { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.preloader-gate button { font: 12.5px var(--mono); letter-spacing: .04em; border: 1px solid #ffffff60; border-radius: 60px; padding: 16px 26px; transition: background .3s, color .3s, border-color .3s; }
+.preloader-gate button:first-child, .preloader-gate button:hover, .preloader-gate button:focus-visible { background: var(--ink); color: #07070b; border-color: var(--ink); }
+.preloader-gate button:first-child:hover { background: var(--iris-b); border-color: var(--iris-b); }
+.preloader.is-leaving { pointer-events: none; }
+
+/* ---------- Page curtain: five shutters. Swup waits on elements whose class contains "transition-". ---------- */
+.transition-curtain { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+html:not(.is-changing) .transition-curtain { visibility: hidden; }
+.transition-col { background: #0d0d13; margin-right: -1px; transform: translateY(101%); }
+html.is-changing .transition-col { transition: transform .62s var(--ease-in-out); transition-delay: calc(var(--i) * 45ms); }
+html.is-animating.is-leaving .transition-col { transform: translateY(0); }
+html.is-rendering:not(.is-animating) .transition-col { transform: translateY(-101%); }
+.curtain-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 700; font-stretch: 114%; font-size: clamp(56px, 8vw, 120px); line-height: 1; opacity: 0; transition: opacity .25s; }
+html.is-animating.is-leaving .curtain-mark { opacity: 1; transition-delay: .35s; }
+
+@media (max-width: 1100px) { .header-status { display: none; } }
+@media (max-width: 760px) {
+  .site-header { gap: 8px; }
+  .brand { font-size: 19px; }
+  .site-header > .contact-pill { padding: 10px 14px; font-size: 11px; gap: 10px; }
+  .sound-button { display: none; }
+  .menu-label { display: none; }
+  .menu-button { padding: 16px 0 16px 12px; }
+  .site-menu { grid-template-columns: 1fr; gap: 34px; padding-bottom: 34px; align-content: start; }
+  .site-menu-links { justify-content: flex-start; padding-top: 3vh; }
+  .site-menu-links a { font-size: clamp(40px, 12.5vw, 64px); }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+  .footer-links { gap: 20px; flex-wrap: wrap; }
+  .footer-meta { flex-wrap: wrap; gap: 12px 20px; font-size: 10.5px; }
+  .preloader-inner { padding: 24px var(--pad) 26px; }
+  .preloader-bottom { flex-direction: column; align-items: stretch; }
+  .preloader-gate { justify-items: start; }
+  .preloader-gate div { justify-content: flex-start; }
+  .preloader-gate button { padding: 15px 20px; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transition-curtain { display: none; }
+  .site-header.is-tucked { transform: none; }
+}

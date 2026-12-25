@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /alias/
+
+Sitemap: https://kannabuilds.vercel.app/sitemap.xml

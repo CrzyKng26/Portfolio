@@ -14,17 +14,17 @@
 | Phase | Status | Progress |
 |---|---|---|
 | P0 Foundation and cleanup | ⏳ Not started | 0 / 7 |
-| P1 Identity and design system | ⏳ Not started | 0 / 6 |
+| P1 Identity and design system | 🟡 Mostly done | 4 / 6 |
 | P2 Alias asset pipeline | 🟡 Ready, waiting for models (future) | 2 / 6 |
 | P3 Garage MVP | ✅ Built (private, behind `PUBLIC_ALIAS_GARAGE`) | 8 / 8 |
 | P4 Garage premium | 🟡 In progress | 6 / 10 |
-| P5 Site experience | 🟡 In progress | 5 / 7 |
+| P5 Site experience | ✅ Rebuilt (cinematic redesign) | 7 / 8 |
 | P5b Credentials | ✅ Done | 8 certificates live |
 | P6 Case studies | ⏳ Not started | 0 / 5 |
 | P7 Performance, a11y, SEO | ⏳ Not started | 0 / 7 |
 | P8 Launch and submit | ⏳ Not started | 0 / 5 |
 
-**Current focus:** Motion layer and credentials are live on the public site. The Alias Garage is built as a private preview with placeholder forms, waiting for real models (future work). Next: P0 cleanup and P6 case studies.
+**Current focus:** Live: deploy kannabuilds-d1c86gjk5 (commit 8b81395) with the horizon hero, lime characters and AI developer copy.
 
 **Live:** https://kannabuilds.vercel.app (Vercel project `kannabuilds/kannabuilds`; this folder is linked to it, and you deploy with `vercel deploy --prod`). The original site's last deployment, `kannabuilds-6hjvfjrve`, is kept for rollback.
 
@@ -45,10 +45,10 @@
 
 ### P1 — Identity and design system
 - [ ] Mood board (Home and Garage)
-- [ ] Choose the type pairing (display grotesk + mono) and license it
-- [ ] Colour tokens (graphite, studio white, web accent, garage accent)
-- [ ] Grid, spacing and motion tokens (`src/styles/tokens.css`)
-- [ ] Highlight-line motif: shader prototype
+- [x] Choose the type pairing and license it: Archivo (variable weight and width), Instrument Serif, DM Mono, all SIL OFL
+- [x] Colour tokens (ink, paper, iris gradient, per-project colour)
+- [x] Grid, spacing and motion tokens (`src/styles/tokens.css`)
+- [x] Line motif: the contour-field shader behind the hero (`src/shaders/field.frag.glsl`)
 - [ ] Key frames: Garage bay row, inspect view, preloader
 
 ### P2 — Alias asset pipeline
@@ -85,10 +85,10 @@
 - [x] Preloader (counter tied to font and asset load, highlight-line sweep), once per session
 - [x] Sound-consent gate plus a richer ambient sound (filtered, breathing chord)
 - [x] Magnetic context cursor ("View", "Verify", "Say hi", "Enter")
-- [ ] Full-screen menu with WebGL reveal
+- [x] Full-screen menu (clip reveal, staggered links; a WebGL reveal is still optional)
 - [x] Page-transition curtain (Swup) — shared-element version still to do
-- [ ] Works filters (hover video slot ready: `project.video`)
-- [ ] About timeline and Contact redesign
+- [ ] Works filters (project films are in: `film` and `poster` on each project)
+- [x] About, Experience (sideways track) and Contact redesign
 - [x] Extras: split-text heading reveals, velocity marquee, scroll progress, hero letter entrance, portrait parallax, wordmark light sweep
 
 ### P6 — Case studies
@@ -118,16 +118,73 @@
 
 ## Open questions / blockers
 - Alias models are a future endeavour; the garage stays private until they exist
-- Higgsfield: the connected workspace has 0 credits (free plan) and the connector cannot generate media. Generate clips in Higgsfield directly, then drop them into `public/videos/`
-- Accent colour and font licensing decision (blocks P1)
+- Higgsfield: still cannot generate from here (checked 2026-11-12: free plan, 0 credits, and the connector has no generate tool). Two film slots are wired and switch on when the file exists; prompts are in `docs/HIGGSFIELD_SHOTLIST.md`
+- Hokkaido: the live site https://hokkaidojapres.netlify.app/ answers 404 (Netlify "Site not found"), so its "Visit live website" link is dead and it has no film. Needs the new URL, or the link removed
 - Custom domain? (blocks P8)
-- Vercel auto-deploy: `vercel git connect` failed because the Vercel GitHub app has no access to `CrzyKng26/Portfolio`. Grant it on GitHub (Settings → Applications → Vercel → Repository access), then run `vercel git connect`. Until then, deploy with `vercel deploy --prod`
+- Vercel auto-deploy is not set up (parked by the user on 2026-11-12). To set it up, connect the repository in Vercel or add a GitHub Actions deploy that uses a `VERCEL_TOKEN` secret. Until then, deploy manually with `vercel deploy --prod`
 - The trial project `kannan-portfolio` (kannan-portfolio-blush.vercel.app) is now redundant. Delete it in the Vercel dashboard if it isn't wanted
 
 ---
 
 ## Work Log
 _Newest first. Format: `### [YYYY-MM-DD HH:MM] Title` → Done / Files / Decisions / Next._
+
+### [2026-11-24 14:05] Matrix contrast colour
+- **Done:** the hero's characters have their own lime colour (`ink` in `src/scripts/world.ts`), opposite the violet sky, and are about 30% bigger (17 → 22 px cells). Soft dark pools keep the hero text clear of them.
+- **State:** the horizon and copy commit `c86bc27` was made, but its deploy was stopped by the owner and never reached Vercel. This change followed as `8b81395`, and both went live together as `kannabuilds-d1c86gjk5` (rollback: `kannabuilds-i1ii0thei`); live suite 30 passed, 1 skipped.
+
+### [2026-11-24 13:45] Horizon hero, copy changes
+- **Done:** hero background switched from the eclipse to the horizon view (violet sky dark at the corners, crest at the top of the wordmark, dark fade under the header). Copy that said the work is made with AI removed (intro, hero line, "How I build"). TCS role is now AI Developer (automations, AI bots and agents); Radia, VBA and End User Computing removed.
+- **Verified:** build 9 pages; no removed phrase in any shipped page or script; Playwright 30 passed, 1 skipped; home scroll 101 fps, 2% jank, no long tasks.
+- **Not done:** not committed or deployed.
+
+### [2026-11-22 16:45] New backgrounds, Contrail first, performance
+- **Done:**
+  - **Hero background:** React Bits "Gradient ASCII", ported to plain TypeScript (`src/scripts/backgrounds/gradient-ascii.ts`). Eclipse shape centred on the K so the glyph corona frames it and the text stays on dark; violet → cyan palette. It replaces the old contour shader, so the hero now runs one Three.js renderer instead of two.
+  - **"Make it felt" background:** React Bits "Grainient" (`src/scripts/backgrounds/grainient.ts`), violet → cyan with film grain; the pointer stirs it and a click swirls it. The blurred glow and orbit lines are gone. A static gradient shows without WebGL or with reduced motion.
+  - **Licence:** MIT + Commons Clause, which allows use as part of a website; the notice is in `src/scripts/backgrounds/LICENSE-react-bits.md`.
+  - **Contrail** is now the first project.
+  - **Speed:** the main cost was forced reflows (code reading layout after writing styles, several times per frame). Fixed: the marquee no longer measures itself every frame (and pauses off screen); the K and the hero wordmark use positions measured on resize; the header and the mobile bar read a shared scroll value (`stage.scroll`, fed by Lenis) instead of `scrollY`; the reel writes card state only when it changes; the wordmark skips invisible font updates. Also removed a 90 px blur that re-rendered every frame and the shadow painted around the whole page.
+  - **Glitch:** removed the reel's automatic snap, which moved the page a second time on its own after the visitor stopped scrolling.
+- **Measured (production build, Intel UHD, wheel scroll through the home page):** 56 → 73 fps, janky frames 10% → 4%, long tasks 11 → 0; style recalculation 5,024 → about 3,200 per run. Mobile 112 fps, 2% jank.
+- **Verified:** astro check 0 errors; `tsc -p api` clean; build 9 pages, no draft leak; Playwright 30 passed, 1 skipped (private garage).
+- **Deployed:** commit `4f1b2f0`, deployment `kannabuilds-i1ii0thei` (rollback: `kannabuilds-3ielpdhfk`); live suite 30 passed, 1 skipped.
+
+### [2026-11-17 21:40] Deployed: redesign, bookings, Contrail
+- **Commit:** `8ac8de4` on `feature/cinematic-redesign` (local; not pushed, not merged to main).
+- **Deploy:** `kannabuilds-3ielpdhfk` is live on https://kannabuilds.vercel.app. Rollback target: `kannabuilds-h8kag63ry` (`vercel rollback kannabuilds-h8kag63ry-kannabuilds.vercel.app --scope kannabuilds`).
+- **Verified live:** all pages 200; `/api/book` deployed (validates input, GET 405); security and cache headers present; `/alias/` 404; Playwright 30 passed, 1 skipped against the live site.
+- **Drafts:** `drafts/` and `src/data/portfolio-drafts.ts` are git-ignored because the GitHub repo is public; they exist only on this machine.
+- **Still to do:** Resend variables for booking email (until then the copy-and-send fallback shows); push the branch / open a PR; legacy Next.js cleanup; Higgsfield clips.
+
+### [2026-11-17 03:15] Bookings, two new projects, motion pass
+- **Done:**
+  - **Bookings:** new `/book/` page with a month calendar, time slots in the visitor's zone (IST toggle), details form and two outcomes (sent, or "send it by hand" with a copyable summary). Requests are emailed to the owner by `api/book.ts` through Resend; nothing is booked automatically and nothing is emailed to the visitor. Availability rules in `src/data/booking.ts`, shared with the server.
+  - **CTAs:** "Book a call" in the header, menu, hero, after the reel, About, every capability row (with topic), the AI statement, the contact scene (with a strip of the next open days), case studies, works index, 404, footer, and a mobile bar that hides over the reel and contact.
+  - **Projects:** Contrail (05) with a film cut from the owner's own screen recording. Hokkaido shows "Live site currently offline" instead of a dead link.
+  - **Motion (applying the vault's GSAP skills):** reel snaps to the nearest project and leans with scroll speed; experience cards swing and their numbers drift (containerAnimation); scenes tuck back under the next sheet; works-index screens grow into place with drifting films; case-study covers pull back on scroll; big headlines skew with scroll speed.
+  - **Production:** sitemap.xml, robots.txt, security and cache headers in vercel.json.
+  - **Tooling:** `npm run film -- <video> <slug>` turns any recording or Higgsfield clip into a looping site film.
+- **Verified:** astro check 0 errors; `npx tsc -p api` clean; build 10 pages, no `/alias/`; Playwright 30 passed and 1 skipped (private garage) on the production build.
+- **Owner action to switch on email:** Resend account, then Vercel env vars `RESEND_API_KEY`, `BOOKING_TO_EMAIL` (and optionally `BOOKING_FROM_EMAIL` on a verified domain), redeploy. Until then the page shows the copy-and-send fallback.
+- **Not done:** not committed or deployed. Legacy Next.js code still in `src/app/`. Higgsfield clips still pending. Not tested on Safari or a real phone.
+
+### [2026-11-13 00:30] Cinematic redesign
+- **Why:** The previous pass added polish to the old layout, and the user said it still looked like the old site. This pass rebuilds the experience itself while keeping the real content.
+- **Done:**
+  - **New visual system:** Archivo variable (weight and width), Instrument Serif italics, DM Mono; ink, paper and an iris gradient; four new stylesheets replace the six old ones.
+  - **Hero:** the chrome K over a contour-line field that bends around the pointer; a full-width variable-font wordmark that reacts to the pointer and stretches apart on scroll.
+  - **Works reel:** project screens on a drum that turns with the scroll; the screen in front plays a film of the live site.
+  - **Films:** real scroll-throughs of The Hooked Tales, V20 and Porca & Vaca, recorded by `npm run films` (about 1.6 MB each).
+  - **Scenes:** duotone portrait, text that fills as it is read, counted figures, a paper Experience sheet that travels sideways, holographic credential cards, inverting capability rows, the K returning at Contact, a footer revealed from under the page.
+  - **Chrome:** new preloader with five shutters, five-shutter page curtain, full-screen menu, header that blends over dark and paper, interface sound cues, a 404 page.
+  - **Project pages:** editorial works index, case-study page with film cover, facts strip and next-project panel.
+- **Performance:** the first backdrop shader cost about 15 ms a frame on Intel UHD graphics (43 fps). It now reads a precomputed noise texture (about 100 fps uncapped) and steps its resolution down by itself on slow devices.
+- **Removed:** the "Original portfolio" and "Original case study" links, which pointed at this same site since it replaced the original on kannabuilds.vercel.app.
+- **Files:** new `src/styles/{tokens,chrome,home,work}.css`, `src/scripts/{home,stage,sound}.ts`, `src/shaders/field.frag.glsl`, `src/pages/404.astro`, `scripts/capture-project-films.mjs`, `public/videos/`, `docs/HIGGSFIELD_SHOTLIST.md`; rewritten `site.ts`, `world.ts`, `motion.ts`, `detail.ts`, `Studio.astro`, `index.astro`, `works.astro`, `work/[slug].astro`, `ProjectArt.astro`, both test files and the README.
+- **Verified:** astro check 0 errors; Playwright 10/10 on the dev server and 9/9 on the production build (the garage test is skipped there, as the garage is not built); 7 pages, no `/alias/`; no sideways overflow at 390 px; reduced motion unpins everything.
+- **Not done:** not committed, not deployed. Higgsfield films not generated (see blockers). Not tested on Safari or a real phone.
+- **Next:** review, commit and deploy; generate the two Higgsfield films; fix the Hokkaido link.
 
 ### [2026-11-12 19:40] Upgrade live on kannabuilds.vercel.app
 - **Done:** Linked this folder to the existing `kannabuilds` project and deployed to production (`kannabuilds-a2z0v9ct4`). The upgrade now replaces the original site on the same domain.
@@ -182,3 +239,11 @@ _Newest first. Format: `### [YYYY-MM-DD HH:MM] Title` → Done / Files / Decisio
 - **Files:** `docs/AWWWARDS_UPGRADE_PLAN.md` (new), `PROJECT_TRACKER.md` (new). Obsidian: `06_AI/03_Context/Projects/Webdev-Portfolio/KANNAN_MAIN_CONTEXT.md` (new), ledger and Claude work log appended.
 - **Decisions:** Stay on Astro and Three.js (no framework switch). One shared WebGL renderer before building the Garage. Zebra-stripe analysis as the signature Alias feature. Highlight-line motif as the site-wide identity.
 - **Next:** Kannan supplies the Alias models and inputs. Start P0 cleanup.
+
+### [2026-11-13] Cinematic redesign published
+- Deployed the current feature/cinematic-redesign working tree into the existing kannabuilds Vercel project, following the owner's request to publish.
+- Production: https://kannabuilds.vercel.app; deployment kannabuilds-h8kag63ry (dpl_DGGwAZM4ZWSeLJpTpHiV8J53QYWP), READY.
+- Build/type check passed; live HTTP 200 with new hero-tagline, variable wordmark and experience-track markup. Live browser suite verification follows.
+- Previous production kannabuilds-a2z0v9ct4 remains available for rollback. No domain move. Higgsfield generation is still pending.
+
+- **Final live validation (13 November 2026):** All nine applicable browser journeys passed against https://kannabuilds.vercel.app; private garage test correctly skipped. The initial run had two local antivirus certificate failures; reruns using the installed trusted CA passed asset routes/films and correctly skipped garage. Home/works HTTP 200, alias HTTP 404. No browser failures remain in the applicable tested journeys.

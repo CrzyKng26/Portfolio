@@ -1,0 +1,103 @@
+/* Design tokens, reset and the primitives every page shares.
+   --ink is the foreground colour (kept from the first version, the garage relies on it). */
+:root {
+  color-scheme: dark;
+  --bg: #060608; --bg-2: #0b0b10; --bg-3: #14141c;
+  --ink: #f2f1ec; --muted: #9a9ba8; --dim: #5f606d;
+  --line: #ffffff1f; --line-strong: #ffffff45;
+  --paper: #e9e7df; --paper-ink: #131318; --paper-muted: #5a5b66; --paper-line: #13131826;
+  --blue: #8f8cff; --iris-a: #8f8cff; --iris-b: #62d6ff; --iris-c: #ffb6e6;
+  --iris: linear-gradient(100deg, var(--iris-a), var(--iris-b) 48%, var(--iris-c) 96%);
+  --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --pad: clamp(20px, 4.4vw, 76px);
+  --radius: clamp(18px, 2.2vw, 34px);
+  --header-h: 96px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
+}
+/* The garage headings still use the first display face. */
+@font-face { font-family: 'Kannan Display'; src: url('/fonts/cormorant-garamond-semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:disabled { opacity: .25; cursor: default; }
+img, video, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure, dl, dd, ol, ul { margin: 0; }
+h1, h2, h3, h4 { font-weight: 560; }
+ol, ul { padding: 0; list-style: none; }
+::selection { background: var(--iris-a); color: #07070c; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--iris-b); outline-offset: 5px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 200; padding: 12px 16px; background: #fff; color: #000; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+
+/* Serif italics are the accent voice inside every headline. */
+h1 i, h2 i, h3 i, p i.serif, .hero-tagline i, .vision-line i, .experience-end i, .velocity-track i { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+
+.micro-label { font-family: var(--mono); font-size: 11.5px; line-height: 1.6; letter-spacing: .07em; text-transform: uppercase; font-weight: 400; }
+.text-link {
+  display: inline-flex; gap: 14px; align-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .03em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 5px;
+  transition: background-size .6s var(--ease-out), color .25s;
+}
+.text-link:hover, .text-link:focus-visible { background-size: 100% 1px; }
+.text-link > span { transition: transform .45s var(--ease-out); }
+.text-link:hover > span { transform: translate(3px, -3px); }
+
+.contact-pill {
+  position: relative; overflow: hidden; isolation: isolate; display: inline-flex; gap: 22px; align-items: center; white-space: nowrap;
+  border: 1px solid #ffffff70; border-radius: 60px; padding: 14px 24px; font: 12.5px var(--mono); letter-spacing: .03em;
+  transition: color .45s var(--ease-out), border-color .45s;
+}
+.contact-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border-radius: inherit; transform: translateY(102%); transition: transform .55s var(--ease-out); }
+.contact-pill:hover, .contact-pill:focus-visible { color: #07070b; border-color: #fff; }
+.contact-pill:hover::before, .contact-pill:focus-visible::before { transform: none; }
+
+.availability-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b9e58d; box-shadow: 0 0 0 0 #b9e58d80; margin-right: 10px; vertical-align: middle; animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px #b9e58d00; } 100% { box-shadow: 0 0 0 0 #b9e58d00; } }
+
+.section-pad { padding: clamp(96px, 13vw, 190px) var(--pad); }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.section-heading h2 { font-size: clamp(46px, 8.4vw, 140px); line-height: .92; letter-spacing: -.05em; font-stretch: 92%; }
+.section-heading h2 i { font-size: 1.06em; }
+.section-heading > .micro-label { color: var(--muted); padding-bottom: 1em; text-align: right; }
+.section-index { display: block; color: var(--muted); }
+.body-copy { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.75; color: #b7b8c4; }
+.body-copy p + p { margin-top: 1.3em; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.work-tags span { font: 11px var(--mono); letter-spacing: .04em; border: 1px solid var(--line-strong); padding: 5px 10px; border-radius: 30px; }
+
+/* Words light up as the paragraph is read (scroll-linked; plain text without motion). */
+.fill-text { font-size: clamp(28px, 3.6vw, 60px); line-height: 1.08; letter-spacing: -.04em; font-weight: 480; font-stretch: 94%; }
+
+/* Split text: every line is its own mask. */
+[data-split] .split-line { overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+[data-split] .split-line > * { display: inline-block; will-change: transform; }
+[data-magnetic] { will-change: transform; }
+
+/* Film grain keeps the dark surfaces from looking flat. */
+.grain {
+  position: fixed; inset: -60%; z-index: 80; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.1s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); } 80% { transform: translate(5%, 4%); } 100% { transform: translate(0, 0); }
+}
+
+@media (max-width: 760px) {
+  :root { --header-h: 72px; }
+  .micro-label { font-size: 10.5px; }
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .section-heading > .micro-label { padding: 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

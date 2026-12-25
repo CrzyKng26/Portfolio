@@ -8,12 +8,34 @@ export const profile = {
   role: 'Independent developer',
   linkedin: 'https://www.linkedin.com/in/kannan-b-7bb4a223b/',
   original: 'https://kannabuilds.vercel.app',
-  intro: 'Independent developer building AI-assisted web products and automation systems. Background in enterprise IT operations at TCS; now building tools that move faster, decide smarter, and ship with confidence.',
+  intro: 'Independent developer building web products, automations and AI agents. Previously an AI developer at TCS, building automations, AI bots and agents; now building tools that move faster, decide smarter, and ship with confidence.',
 };
 
-export const projects = [
+// `film` is a short looping clip of the live site (made by `npm run films`) and `poster` is its first frame.
+// Both are optional: a project without them shows its still image.
+// `offline` marks a project whose live site no longer answers: its page keeps the address (shown in the
+// browser frame) but never links to it, so visitors are not sent to a dead page.
+export type Project = {
+  slug: string; title: string; year: string; category: string; tags: string[]; status: string; role: string;
+  description: string; focus: string; details: string[]; image: string; art: string; color: string;
+  screenshot: string; screenshotAlt: string; live: string; film?: string; poster?: string; offline?: boolean;
+};
+
+export const projects: Project[] = [
+  // Contrail leads the work (the owner's choice, 2026-11-22).
+  // Copy and stack taken from the live site on 2026-11-14 (Next.js pages; Three.js loads on the flight simulator).
   {
-    slug: 'the-hooked-tales', title: 'The Hooked Tales', year: '2024', category: 'Web / Commerce',
+    slug: 'contrail', film: '/videos/contrail.webm', poster: '/videos/contrail.webp', title: 'Contrail', year: '2026', category: 'Web / Aviation / Experience',
+    tags: ['Next.js', 'Three.js', 'WebGL', 'Vercel'], status: 'Live website', role: 'Designer and developer',
+    description: 'A website for Contrail Aviation, an aviation training and career-guidance team in Chennai. The visit begins at an aircraft window looking out over an animated sky, and leads an aspiring pilot from the first question to the cockpit.',
+    focus: 'A window seat on the way to the cockpit.',
+    details: ['An aircraft-window entrance that opens onto an animated sky, with a clear route into guidance for aspiring pilots.', 'Eleven services, six flight-training destinations abroad, student stories, a gallery and an aviation journal, each a step on the way to a flying career.', 'An in-browser flight simulator: a twin-engine trainer with working instruments, a guided route from runway to landing, and an instructor who can take over.'],
+    image: '/images/projects/contrail-site.webp', art: 'Contrail — live aviation training website', color: '#65b3fa',
+    screenshot: '/images/projects/contrail-site.webp', screenshotAlt: 'Contrail homepage with an aircraft window framing the sky, its wordmark and the headline Your dream of becoming a pilot',
+    live: 'https://contrailclientview.vercel.app/',
+  },
+  {
+    slug: 'the-hooked-tales', film: '/videos/the-hooked-tales.webm', poster: '/videos/the-hooked-tales.webp', title: 'The Hooked Tales', year: '2024', category: 'Web / Commerce',
     tags: ['HTML', 'CSS', 'JavaScript', 'Netlify'], status: 'Live business',
     role: 'Co-founder — operations, website, social media, retail strategy',
     description: 'A handmade crochet business — built and operated end-to-end on the commercial side: site, brand presence, pricing, marketing, and a live in-person retail launch.',
@@ -31,10 +53,11 @@ export const projects = [
     details: ['A restaurant website shaped around atmosphere and brand identity.', 'Visual storytelling that translates a physical dining experience into a browser.', 'An expression of Webperience: a website should feel like the business before it explains it.'],
     image: '/images/projects/hokkaido-site.webp', art: 'Hokkaido — live restaurant website', color: '#d7ac71',
     screenshot: '/images/projects/hokkaido-site.webp', screenshotAlt: 'Hokkaido restaurant homepage with its Japanese wordmark and reservation links',
-    live: 'https://hokkaidojapres.netlify.app/',
+    // Netlify answers 404 "Site not found" for this address (checked 2026-11-14).
+    live: 'https://hokkaidojapres.netlify.app/', offline: true,
   },
   {
-    slug: 'v20-vr-cricket', title: 'V20 — VR Cricket', year: '2024', category: 'Web / Experience',
+    slug: 'v20-vr-cricket', film: '/videos/v20-vr-cricket.webm', poster: '/videos/v20-vr-cricket.webp', title: 'V20 — VR Cricket', year: '2024', category: 'Web / Experience',
     tags: ['HTML', 'CSS', 'JavaScript'], status: 'Live website', role: 'Designer and developer',
     description: 'Built to translate a VR cricket experience into a 2D website — letting a visitor feel the immersive, first-person quality of the game through a standard browser, without a headset.',
     focus: 'A window into the game. No headset required.',
@@ -43,7 +66,7 @@ export const projects = [
     screenshot: '/images/projects/v20-site.webp', screenshotAlt: 'V20 Cricket website showing Step In and its immersive sports experience introduction',
   },
   {
-    slug: 'porca-vaca', title: 'Porca & Vaca', year: '2026', category: 'Web / Brand / Experience',
+    slug: 'porca-vaca', film: '/videos/porca-vaca.webm', poster: '/videos/porca-vaca.webp', title: 'Porca & Vaca', year: '2026', category: 'Web / Brand / Experience',
     tags: ['Web design', 'Interaction', 'Restaurant'], status: 'Live website', role: 'Designer and developer',
     description: 'A cinematic restaurant website built around meat, fire, storytelling, and interaction. An atmospheric entrance leads into a hands-on exploration of the kitchen, the menu, and the house in Alwarpet.',
     focus: 'Meat, fire, and a story you can explore.',
@@ -80,9 +103,20 @@ export const credentials: Credential[] = [
     detail: '3 hours', url: 'https://ude.my/UC-255b81e7-0641-4948-ae8e-5b0fd89c27ec' },
 ];
 
+export const experience = [
+  { period: 'Enterprise', title: 'Tata Consultancy Services', role: 'AI Developer',
+    text: 'Built automations, AI bots and agents inside a large enterprise, starting from one question: why is this still done by hand?' },
+  { period: '2024 — Present', title: 'Independent builder', role: 'AI agents, data tools & automation',
+    text: 'AI-agent systems, data tools, and workflow automation built around clear architecture, human judgment, and ownership of the outcome.' },
+  { period: '2024 — Present', title: 'The Hooked Tales', role: 'Co-founder — operations, web & marketing',
+    text: 'Product planning, pricing, a live retail launch, the website, and the ongoing commercial operation of a handmade crochet business.' },
+  { period: '2024 — Present', title: 'Independent client work', role: 'Web design & development',
+    text: 'Hokkaido and V20 VR Cricket. Websites that translate the atmosphere and identity of a business into an experience in the browser.' },
+];
+
 export const capabilities = [
   { title: 'Build', text: 'Web products and business sites. From a crochet business to a VR cricket brand.', tags: 'Websites · Products · Commerce' },
-  { title: 'Automate', text: 'AI-agent systems and workflow automation. From enterprise VBA tooling to a three-model AI pipeline.', tags: 'AI agents · Python · Workflows' },
+  { title: 'Automate', text: 'AI agents, bots and workflow automation. From enterprise automations to a three-model AI pipeline.', tags: 'AI agents · Python · Workflows' },
   { title: 'Analyze', text: 'Data tools and trading systems built around a specific user’s mental model.', tags: 'Data tools · Dashboards · Simulation' },
   { title: 'Design', text: 'Interfaces that carry the feeling and identity of a business before explaining it.', tags: 'Interaction · Brand · Webperience' },
 ];
